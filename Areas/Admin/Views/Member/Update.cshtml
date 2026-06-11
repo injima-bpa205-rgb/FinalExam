@@ -1,0 +1,33 @@
+﻿@using FinalExam.Models
+@model Member
+<h2>Update Member</h2>
+<form asp-controller="Member" asp-action="Update" method="post">
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label">Name</label>
+        <input asp-for="Name" type="text" class="form-control">
+        <span asp-validation-for="Name"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Surname" class="form-label">Surname</label>
+        <input asp-for="Surname" type="text" class="form-control">
+        <span asp-validation-for="Surname"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Description" class="form-label">Description</label>
+        <input asp-for="Description" type="text" class="form-control">
+        <span asp-validation-for="Description"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="ImageUrl" class="form-label">ImageUrl</label>
+        <input asp-for="ImageUrl" type="text" class="form-control">
+        <span asp-validation-for="ImageUrl"></span>
+    </div>
+    <div>
+        <label asp-for="PositionId" class="form-label">Position</label>
+        <select asp-for="PositionId" class="form-control" asp-items="@(new SelectList(ViewBag.Positions, "Id", "Name"))">
+            <option value="">Select Position</option>
+        </select>
+        <span asp-validation-for="PositionId"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Submit</button>
+</form>

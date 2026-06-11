@@ -1,0 +1,31 @@
+﻿@using FinalExam.Models
+@model List<Member>
+<a asp-action="Create" class="btn btn-success">Create</a>
+<table class="table">
+    <thead>
+        <tr>
+            <th scope="col">id</th>
+            <th scope="col">Name</th>
+            <th scope="col">Surname</th>
+            <th scope="col">Description</th>
+            <th scope="col">ImageUrl</th>
+        </tr>
+    </thead>
+    <tbody>
+        @{
+            foreach(Member member in Model)
+            {
+                <tr>
+                    <th scope="row">@member.Id</th>
+                    <td>@member.Name</td>
+                    <td>@member.Surname</td>
+                    <td>@member.Description</td>
+                    <td><img src="~/assets/img/@member.ImageUrl" alt="Image" width="100"></td>
+                </tr>
+            }
+        }
+        <tr>
+       
+        
+    </tbody>
+</table>

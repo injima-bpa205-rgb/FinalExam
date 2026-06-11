@@ -1,0 +1,37 @@
+﻿@using FinalExam.Models
+@model List<Position>
+<a asp-action="Create" class="btn btn-success">Create Position</a>
+<table class="table">
+    <thead>
+        <tr>
+            <th scope="col">id</th>
+            <th scope="col">Name</th>
+            <th scope="col">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @{
+            foreach (Position position in Model)
+            {
+                <tr>
+                    <th scope="row">@position.Id</th>
+                    <td>@position.Name</td>
+                    <td>
+                        @{
+                            if(position != null)
+                            {
+                                <a asp-controller="Member" asp-action="Index" asp-route-positionId="@position.Id" class="btn btn-info">View Members</a>
+                            }
+                           
+                        }
+                        <a asp-action="Update" asp-route-id="@position.Id" class="btn btn-primary">Update</a>
+                        <a asp-action="Delete" asp-route-id="@position.Id" class="btn btn-danger">Delete</a>
+                    </td>
+                </tr>
+            }
+        }
+        <tr>
+
+
+    </tbody>
+</table>
